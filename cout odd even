@@ -1,0 +1,30 @@
+Write a C program to count how many even and odd numbers are present in an array using functions.
+#include <stdio.h>
+void countEvenOdd(int arr[], int size, int *evenCount, int *oddCount) 
+{
+    *evenCount = 0; 
+    *oddCount = 0;  
+
+    for (int i = 0; i < size; i++) 
+    {
+        if (arr[i] % 2 == 0) 
+        {
+            (*evenCount)++;
+        } 
+        else 
+        {
+            (*oddCount)++;
+        }
+    }
+}
+int main() 
+{
+    int numbers[] = {12, 5, 8, 20, 15, 7, 30};
+    int size = sizeof(numbers) / sizeof(numbers[0]);
+    int even_count, odd_count;
+    countEvenOdd(numbers, size, &even_count, &odd_count);
+    printf("Total numbers in the array: %d\n", size);
+    printf("Number of even numbers: %d\n", even_count);
+    printf("Number of odd numbers: %d\n", odd_count);
+    return 0;
+}

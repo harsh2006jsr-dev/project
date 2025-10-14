@@ -1,0 +1,32 @@
+Write a C program to calculate the average of n numbers stored in an array using a function.
+#include <stdio.h>
+double calculateAverage(int arr[], int size) 
+{
+    long long sum = 0; 
+    for (int i = 0; i < size; i++) 
+    {
+        sum += arr[i];
+    }
+    return (double)sum / size;
+}
+int main() 
+{
+    int n;
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+    if (n <= 0) 
+    {
+        printf("Number of elements must be a positive integer.\n");
+        return 1; 
+    }
+    int numbers[n]; 
+    printf("Enter %d numbers:\n", n);
+    for (int i = 0; i < n; i++) 
+    {
+        printf("Enter number %d: ", i + 1);
+        scanf("%d", &numbers[i]);
+    }
+    double average = calculateAverage(numbers, n);
+    printf("The average of the numbers is: %.2f\n", average);
+    return 0;
+}
